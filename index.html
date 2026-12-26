@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>待辦清單</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div>
+        <h1 class="app-title">待辦清單</h1>
+        <p id="today-date" class="app-date" aria-live="polite"></p>
+      </div>
+      <span id="total-badge" class="total-badge">0 項待辦</span>
+    </header>
+
+    <form id="task-form" class="task-form" autocomplete="off" novalidate>
+      <div class="input-row">
+        <label for="task-input" class="sr-only">任務內容</label>
+        <input
+          id="task-input"
+          class="text-input"
+          type="text"
+          placeholder="新增一項待辦任務…"
+          maxlength="120"
+          required
+        />
+      </div>
+
+      <div class="meta-row">
+        <div class="assignee-wrap">
+          <label for="task-assignee" class="sr-only">負責人（選填）</label>
+          <input
+            id="task-assignee"
+            class="text-input assignee-input"
+            type="text"
+            placeholder="負責人（選填）"
+            maxlength="30"
+          />
+        </div>
+
+        <fieldset class="category-group" aria-label="任務分類">
+          <legend class="sr-only">任務分類</legend>
+          <label class="category-option">
+            <input type="radio" name="category" value="work" checked />
+            <span>工作</span>
+          </label>
+          <label class="category-option">
+            <input type="radio" name="category" value="life" />
+            <span>生活</span>
+          </label>
+        </fieldset>
+
+        <div class="priority-wrap">
+          <label for="task-priority" class="sr-only">優先程度</label>
+          <select id="task-priority" class="priority-select" aria-label="優先程度">
+            <option value="high">High</option>
+            <option value="medium" selected>Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+
+        <button type="submit" class="add-btn">新增</button>
+      </div>
+    </form>
+
+    <section class="toolbar" aria-label="篩選與統計">
+      <div class="filter-tabs" role="tablist" aria-label="分類篩選">
+        <button
+          type="button"
+          class="filter-tab is-active"
+          role="tab"
+          aria-selected="true"
+          data-filter="all"
+        >
+          全部
+        </button>
+        <button
+          type="button"
+          class="filter-tab"
+          role="tab"
+          aria-selected="false"
+          data-filter="work"
+        >
+          工作
+        </button>
+        <button
+          type="button"
+          class="filter-tab"
+          role="tab"
+          aria-selected="false"
+          data-filter="life"
+        >
+          生活
+        </button>
+      </div>
+
+      <p id="pending-count" class="pending-count">剩餘 0 項未完成</p>
+    </section>
+
+    <section class="board" aria-label="任務看板">
+      <div class="board-column" data-status="todo">
+        <header class="column-header">
+          <h2 class="column-title">
+            <span class="status-dot todo" aria-hidden="true"></span>
+            To-do
+          </h2>
+          <span class="column-count" data-count-for="todo">0</span>
+        </header>
+        <div class="column-list" data-list-for="todo" aria-label="To-do 任務" aria-live="polite"></div>
+      </div>
+
+      <div class="board-column" data-status="process">
+        <header class="column-header">
+          <h2 class="column-title">
+            <span class="status-dot process" aria-hidden="true"></span>
+            process
+          </h2>
+          <span class="column-count" data-count-for="process">0</span>
+        </header>
+        <div class="column-list" data-list-for="process" aria-label="process 任務" aria-live="polite"></div>
+      </div>
+
+      <div class="board-column" data-status="done">
+        <header class="column-header">
+          <h2 class="column-title">
+            <span class="status-dot done" aria-hidden="true"></span>
+            done
+          </h2>
+          <span class="column-count" data-count-for="done">0</span>
+        </header>
+        <div class="column-list" data-list-for="done" aria-label="done 任務" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <span class="storage-hint">拖曳卡片可跨欄移動・資料會自動儲存於此瀏覽器</span>
+      <button id="clear-completed-btn" type="button" class="clear-btn" disabled>
+        清除已完成
+      </button>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
